@@ -186,7 +186,6 @@ Resources:
     Properties:
       TopicName: aws-data-fetcher-notifications
       DisplayName: AWS Data Fetcher Notifications
-      KmsMasterKeyId: alias/aws/sns
       Tags:
         - Key: Environment
           Value: !Ref Environment
@@ -216,9 +215,11 @@ Resources:
       TopicArn: !Ref NotificationTopic
       Endpoint: !Ref NotificationEmail
 
-  # KMS Key for CloudWatch Logs encryption
+  # KMS Key formerly used for CloudWatch Logs. Kept until old log events expire (issue #14)
   LogsKmsKey:
     Type: AWS::KMS::Key
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
     Properties:
       Description: KMS key for CloudWatch Logs encryption (aws-data-fetcher)
       EnableKeyRotation: true
@@ -381,7 +382,6 @@ Resources:
     Properties:
       LogGroupName: !Sub '/aws/lambda/${DataFetcherFunction}'
       RetentionInDays: 7
-      KmsKeyId: !GetAtt LogsKmsKey.Arn
       Tags:
         - Key: Environment
           Value: !Ref Environment
@@ -627,7 +627,6 @@ Resources:
     Properties:
       LogGroupName: !Sub '/aws/lambda/${WhatsNewFetcherFunction}'
       RetentionInDays: 7
-      KmsKeyId: !GetAtt LogsKmsKey.Arn
       Tags:
         - Key: Environment
           Value: !Ref Environment

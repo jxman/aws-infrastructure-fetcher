@@ -21,7 +21,7 @@
 - **AWS Lambda** - Serverless compute (2 functions: data fetcher + What's New fetcher)
 - **Amazon S3** - Object storage for data files and cache
 - **AWS Systems Manager (SSM)** - Parameter Store for AWS infrastructure metadata
-- **Amazon SNS** - Email notifications with KMS encryption at rest
+- **Amazon SNS** - Email notifications
 - **Amazon EventBridge** - Scheduled function triggers (daily + 4x daily)
 - **Amazon CloudWatch** - Logs, metrics, and alarms
 - **AWS CloudFormation** - Infrastructure as Code via SAM
@@ -45,9 +45,7 @@
 
 ### Security Features
 
-- **Customer-Managed KMS Encryption** - CloudWatch Logs encrypted with dedicated KMS key
-- **Automatic Key Rotation** - Annual rotation enabled for compliance
-- **SNS Topic Encryption** - Messages encrypted at rest with AWS-managed keys
+- **Log Encryption** - CloudWatch Logs default encryption at rest
 - **IAM Least Privilege** - Function-specific permissions only
 - **S3 Bucket Security** - Public access blocked, versioning enabled
 - **HTML Sanitization** - Dangerous tags and scripts removed from RSS content
@@ -55,7 +53,7 @@
 
 ### Monitoring & Observability
 
-- **CloudWatch Logs** - Function execution logs (7-day retention, KMS encrypted)
+- **CloudWatch Logs** - Function execution logs (7-day retention)
 - **CloudWatch Alarms** - Error detection and duration monitoring (4 alarms)
 - **SNS Notifications** - Email alerts for errors and successful runs
 - **CloudWatch Metrics** - Lambda invocations, errors, duration
@@ -95,7 +93,7 @@ Originally created to troubleshoot missing AWS regions (specifically `eu-west-3`
 - **Authoritative Data Source**: Direct from AWS SSM Parameter Store
 - **Always Current**: Automatically updates daily
 - **Zero Maintenance**: Serverless architecture with intelligent caching
-- **Cost-Effective**: ~$1.06/month total operational cost (Lambda + KMS + storage)
+- **Cost-Effective**: Low operational cost (Lambda + storage)
 - **Production Ready**: Includes monitoring, alarms, and notifications
 - **CI/CD Ready**: GitHub Actions workflow with OIDC authentication
 

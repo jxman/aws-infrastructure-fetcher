@@ -9,6 +9,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed - Alarm Notifications and KMS Cost (#14)
+
+- Removed `alias/aws/sns` encryption from the notification topic so CloudWatch alarms can publish to it.
+- Removed the customer-managed KMS key from both Lambda log groups. The key is retained until old log events expire.
+- Added `logs:DisassociateKmsKey` and `cloudformation:DescribeStackResource` to the deploy policy template.
+
 ### Fixed - CI/CD Smoke Test Was Destroying Production Service-by-Region Data
 
 **Bug**: `.github/workflows/deploy.yml`'s post-deploy smoke test invoked the real production Lambda on every push to `main` with `{"includeServiceMapping": false, "forceRefresh": true}`. This wasn't a sandboxed check — it wrote to the live `aws-data-fetcher-output` S3 bucket and then called `distributeToWebsite()`, actually publishing the result to `aws-services.synepho.com`. Because `includeServiceMapping` was `false`, `servicesByRegion` was never computed for that run, so every push wiped the live site's Coverage Matrix (all services showing unavailable in all regions).
