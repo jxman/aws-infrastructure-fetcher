@@ -9,6 +9,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Security - Dependency Updates
+
+- Upgraded `fast-xml-parser` to 5.12.1 (two runtime denial-of-service advisories).
+- Updated `brace-expansion`, `fast-uri` and `js-yaml` (#12).
+
 ### Fixed - Alarm Notifications and KMS Cost (#14)
 
 - Removed `alias/aws/sns` encryption from the notification topic so CloudWatch alarms can publish to it.
