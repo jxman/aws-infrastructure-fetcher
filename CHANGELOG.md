@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Upgraded `fast-xml-parser` to 5.12.1 (two runtime denial-of-service advisories).
 - Updated `brace-expansion`, `fast-uri` and `js-yaml` (#12).
+- Upgraded `eslint` to 10.17.0 and `cross-spawn` to 7.1.2 for the `cross-spawn` and `minimatch` advisories (development only).
 
 ### Fixed - Alarm Notifications and KMS Cost (#14)
 
