@@ -57,3 +57,6 @@ test-response*.json
 
 # Snyk Security Extension - AI Rules (auto-generated)
 .github/instructions/snyk_rules.instructions.md
+
+# ggshield (GitGuardian) local cache
+.cache_ggshield
