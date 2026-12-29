@@ -9,6 +9,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Removed - CloudWatch Logs KMS Key (#14)
+
+- Removed `LogsKmsKey` and its alias from the template and scheduled the key for deletion, now that log events encrypted with it have expired.
+- Removed `KMSAccess` from the deploy policy.
+
 ### Security - Dependency Updates
 
 - Upgraded `fast-xml-parser` to 5.12.1 (two runtime denial-of-service advisories).
