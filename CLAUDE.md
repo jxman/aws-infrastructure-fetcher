@@ -563,4 +563,3 @@ The `--include-service-mapping` flag uses intelligent caching to dramatically sp
 
 - **CloudWatch Logs**: default service encryption. No customer-managed KMS key (removed for cost, issue #14). Snyk may report SNYK-CC-AWS-415; this is accepted.
 - **SNS topic**: not encrypted. CloudWatch alarms cannot publish to a topic that uses the AWS-managed `alias/aws/sns` key, so don't add `KmsMasterKeyId` back with that alias.
-- `LogsKmsKey` remains in `template.yaml` with `DeletionPolicy: Retain` until old log events have expired. Remove it and schedule key deletion no earlier than 30 days after deployment.
